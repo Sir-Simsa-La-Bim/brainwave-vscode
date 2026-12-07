@@ -25,3 +25,12 @@ Alternatively, package the extension with `npx @vscode/vsce package` and install
 ## File extension
 
 Brainwave source files use `.brnw`.
+
+
+## Highlighting scopes
+
+- `entry`, `code`, `exit`: `keyword.control.section.*.brainwave`
+- `byte`: `storage.type.brainwave`
+- code block navigation: `entity.name.label.block-navigation.brainwave`
+- layout identifiers: `variable.other.readwrite.brainwave`
+- `@`: `keyword.control.pointer-assert.brainwave`

@@ -13,10 +13,13 @@
       "include": "#functionDeclaration"
     },
     {
-      "include": "#navigation"
+      "include": "#codeSection"
     },
     {
-      "include": "#sectionKeywords"
+      "include": "#entrySection"
+    },
+    {
+      "include": "#exitSection"
     },
     {
       "include": "#typesAndConstructors"
@@ -32,9 +35,6 @@
     },
     {
       "include": "#layoutOperators"
-    },
-    {
-      "include": "#brainfuck"
     }
   ],
   "repository": {
@@ -96,11 +96,120 @@
         }
       ]
     },
-    "sectionKeywords": {
+    "entrySection": {
+      "begin": "\\b(entry)\\b\\s*(\\{)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.section.entry.brainwave"
+        },
+        "2": {
+          "name": "punctuation.section.block.begin.brainwave"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.block.end.brainwave"
+        }
+      },
       "patterns": [
         {
-          "name": "keyword.control.section.brainwave",
-          "match": "\\b(?:entry|code|exit)\\b"
+          "include": "#comments"
+        },
+        {
+          "include": "#strings"
+        },
+        {
+          "include": "#typesAndConstructors"
+        },
+        {
+          "include": "#namespaces"
+        },
+        {
+          "include": "#specialValues"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#layoutOperators"
+        },
+        {
+          "include": "#layoutIdentifiers"
+        }
+      ]
+    },
+    "exitSection": {
+      "begin": "\\b(exit)\\b\\s*(\\{)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.section.exit.brainwave"
+        },
+        "2": {
+          "name": "punctuation.section.block.begin.brainwave"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.block.end.brainwave"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#strings"
+        },
+        {
+          "include": "#typesAndConstructors"
+        },
+        {
+          "include": "#namespaces"
+        },
+        {
+          "include": "#specialValues"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#layoutOperators"
+        },
+        {
+          "include": "#layoutIdentifiers"
+        }
+      ]
+    },
+    "codeSection": {
+      "begin": "\\b(code)\\b\\s*(\\{)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.section.code.brainwave"
+        },
+        "2": {
+          "name": "punctuation.section.block.begin.brainwave"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.block.end.brainwave"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#pointerAssertion"
+        },
+        {
+          "include": "#brainfuck"
+        },
+        {
+          "include": "#blockNavigation"
         }
       ]
     },
@@ -168,6 +277,30 @@
         }
       ]
     },
+    "layoutIdentifiers": {
+      "patterns": [
+        {
+          "name": "variable.other.readwrite.brainwave",
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b"
+        }
+      ]
+    },
+    "pointerAssertion": {
+      "patterns": [
+        {
+          "name": "keyword.control.pointer-assert.brainwave",
+          "match": "@"
+        }
+      ]
+    },
+    "blockNavigation": {
+      "patterns": [
+        {
+          "name": "entity.name.label.block-navigation.brainwave",
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b"
+        }
+      ]
+    },
     "brainfuck": {
       "patterns": [
         {
@@ -185,18 +318,6 @@
         {
           "name": "support.function.io.brainwave",
           "match": "[.,]"
-        }
-      ]
-    },
-    "navigation": {
-      "patterns": [
-        {
-          "name": "keyword.control.pointer-assert.brainwave",
-          "match": "@"
-        },
-        {
-          "name": "entity.name.block-navigation.brainwave",
-          "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b"
         }
       ]
     }

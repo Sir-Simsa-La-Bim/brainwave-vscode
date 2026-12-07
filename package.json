@@ -2,7 +2,7 @@
   "name": "brainwave-language",
   "displayName": "Brainwave",
   "description": "Editing support for the Brainwave algorithm description language.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "publisher": "sir-simsa-la-bim",
   "license": "MIT",
   "engines": {

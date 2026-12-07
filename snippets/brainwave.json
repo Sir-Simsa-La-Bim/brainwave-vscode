@@ -9,7 +9,7 @@
       "    }",
       "",
       "    code {",
-      "        goto(${4:work});",
+      "        ${4:work}",
       "        ${0}",
       "    }",
       "",
@@ -41,20 +41,6 @@
     ],
     "description": "Assert that a block is preserved"
   },
-  "Goto cell": {
-    "prefix": "goto",
-    "body": [
-      "goto(${1:work}${2:[0]});"
-    ],
-    "description": "Move the data pointer to a block cell"
-  },
-  "Pointer hint": {
-    "prefix": "hint",
-    "body": [
-      "hint(${1:work}${2:[0]});"
-    ],
-    "description": "Assert the current pointer location"
-  },
   "Unsigned integer literal": {
     "prefix": "uint",
     "body": [
@@ -82,5 +68,19 @@
       "utf8(\"${1:text}\")"
     ],
     "description": "UTF-8 byte sequence"
+  },
+  "Block navigation": {
+    "prefix": "nav",
+    "body": [
+      "${1:work}"
+    ],
+    "description": "Navigate to block origin"
+  },
+  "Pointer assertion": {
+    "prefix": "assert",
+    "body": [
+      "@ ${1:work}"
+    ],
+    "description": "Assert pointer at block origin"
   }
 }

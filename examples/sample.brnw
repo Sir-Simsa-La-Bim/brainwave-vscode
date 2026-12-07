@@ -5,7 +5,7 @@ def addByte(byte a, byte b) -> (byte sum)
     }
 
     code {
-        goto(work);
+        work
         [->2+<2]
         >[->+<]
 

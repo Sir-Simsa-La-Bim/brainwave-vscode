@@ -13,7 +13,7 @@
       "include": "#functionDeclaration"
     },
     {
-      "include": "#directives"
+      "include": "#navigation"
     },
     {
       "include": "#sectionKeywords"
@@ -104,14 +104,6 @@
         }
       ]
     },
-    "directives": {
-      "patterns": [
-        {
-          "name": "support.function.directive.brainwave",
-          "match": "\\b(?:goto|hint)\\b(?=\\s*\\()"
-        }
-      ]
-    },
     "typesAndConstructors": {
       "patterns": [
         {
@@ -193,6 +185,18 @@
         {
           "name": "support.function.io.brainwave",
           "match": "[.,]"
+        }
+      ]
+    },
+    "navigation": {
+      "patterns": [
+        {
+          "name": "keyword.control.pointer-assert.brainwave",
+          "match": "@"
+        },
+        {
+          "name": "entity.name.block-navigation.brainwave",
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b"
         }
       ]
     }

@@ -6,3 +6,6 @@
 - TextMate syntax highlighting
 - Comment, bracket, indentation, and folding configuration
 - Authoring snippets
+
+## 0.2.1
+- Reviewed syntax highlighting for Brainwave 0.2.
